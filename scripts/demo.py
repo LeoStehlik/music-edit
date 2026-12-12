@@ -1,7 +1,8 @@
-"""Generate two original takes and cut them to a short riding sequence."""
+"""Render the piano A/B edits, or generate the synthetic timing study."""
 
 import argparse
 import json
+import shutil
 import tempfile
 from pathlib import Path
 
@@ -73,20 +74,27 @@ def synth(ride):
     return audio
 
 
-def demo(folder):
+def demo(folder, study=False):
     if folder.exists() or folder.is_symlink():
         raise FileExistsError(folder)
     folder.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=folder.parent) as tmp:
         root = Path(tmp)
-        spec = json.loads(
-            (Path(__file__).parent.parent / "examples" / "ridge.json").read_text()
-        )
-        for name in ["keys", "ride"]:
-            sf.write(
-                root / (name + ".wav"), synth(name == "ride"), SR, subtype="PCM_24"
-            )
-        (root / "edit.json").write_text(json.dumps(spec, indent=2) + "\n")
+        examples = Path(__file__).parent.parent / "examples"
+        if study:
+            spec = json.loads((examples / "ridge.json").read_text())
+            for name in ["keys", "ride"]:
+                sf.write(
+                    root / (name + ".wav"), synth(name == "ride"), SR, subtype="PCM_24"
+                )
+            (root / "edit.json").write_text(json.dumps(spec, indent=2) + "\n")
+        else:
+            for src in (examples / "piano").iterdir():
+                if src.suffix in {".json", ".flac"}:
+                    shutil.copyfile(src, root / src.name)
+            spec = json.loads((root / "edit.json").read_text())
+            late = json.loads((root / "late.json").read_text())
+            render(late, root, root / "late")
         report = render(spec, root, root / "cut")
         if folder.exists():
             raise FileExistsError(folder)
@@ -94,13 +102,21 @@ def demo(folder):
     for mark in report["markers"]:
         print(f"{mark['at']:6.2f}s  {mark['name']}")
     print("Listen to", folder / "cut" / "cut.mp3")
+    if not study:
+        print("Compare with", folder / "late" / "late.mp3")
     print("Revise", folder / "edit.json", "and render to a fresh folder.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
+    parser.add_argument(
+        "--study",
+        action="store_true",
+        help="Generate the original keys and drums timing exercise instead",
+    )
+    args = parser.parse_args()
     try:
-        demo(parser.parse_args().folder.absolute())
+        demo(args.folder.absolute(), study=args.study)
     except FileExistsError as exc:
         parser.error(f"Choose a new demo folder instead of {exc}")

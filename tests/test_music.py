@@ -74,7 +74,7 @@ class Edits(unittest.TestCase):
 
     def test_movable_demo_and_delivery(self):
         folder = self.root / "a moveable edit"
-        demo(self.root / "demo")
+        demo(self.root / "demo", study=True)
         (self.root / "demo").rename(folder)
         self.assertAlmostEqual(analyze(folder / "ride.wav")["bpm"], 96, delta=0.1)
         original = folder / "cut"
@@ -119,3 +119,18 @@ class Edits(unittest.TestCase):
         self.assertEqual(shlex.split(remote[-1])[-2:], args)
         with self.assertRaises(ValueError):
             command("-invalid", "/tmp", "/bin/music", args)
+
+    def test_piano_pair(self):
+        folder = self.root / "piano"
+        demo(folder)
+        for version, reveal in [("cut", 15), ("late", 17.5)]:
+            build = folder / version
+            result = json.loads((build / "report.json").read_text())
+            self.assertEqual(
+                [m["at"] for m in result["markers"]], [0, 10, reveal, 22.4, 25]
+            )
+            self.assertEqual(result["seconds"], 30)
+            self.assertEqual(result["join_alerts"], [])
+            self.assertLess(result["mp3"]["true_peak"], 0)
+            self.assertAlmostEqual(result["master"]["lufs"], -16, delta=0.2)
+            self.assertEqual(sf.info(build / (version + ".wav")).frames, 30 * SR)

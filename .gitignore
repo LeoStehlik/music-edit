@@ -21,3 +21,5 @@ demo/
 !docs/the-last-hairpin.mp3
 .stems/
 !docs/the-last-hairpin-late.mp3
+!examples/piano/still.flac
+!examples/piano/glass.flac

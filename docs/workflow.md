@@ -2,26 +2,26 @@
 
 ## Move the reveal
 
-Run the [demo](../README.md#try-it-locally) first. Listen to the cut at 15 seconds. The reveal now needs to land one bar later. The obvious change is to play the filtered rhythm for three bars. The less obvious one is to move **both** source entries in the next section by a bar too. Otherwise the harmony jumps backwards and you hear the same change twice.
+This exercise uses the original synthesized rhythm study. For the new solo piano pair, follow [the piano walkthrough](piano.md). After [setup](../README.md#try-it-locally), run `scripts/music demo study --study` for the keys and drums exercise. Listen to the cut at 15 seconds. The reveal now needs to land one bar later. The obvious change is to play the filtered rhythm for three bars. The less obvious one is to move **both** source entries in the next section by a bar too. Otherwise the harmony jumps backwards and you hear the same change twice.
 
 ```bash
 .venv/bin/python - <<'PY'
 import json
 from pathlib import Path
-edit = json.loads(Path("demo/edit.json").read_text())
+edit = json.loads(Path("study/edit.json").read_text())
 edit["title"] = "The last hairpin (late reveal)"
 turn, ridge = edit["clips"][1:3]
 turn["bars"] = 3
 for clip in (ridge, ridge["layers"][0]):
     clip.update(bar=3, bars=3)
-with open("demo/late.json", "x") as f:
+with open("study/late.json", "x") as f:
     json.dump(edit, f, indent=2)
 PY
-scripts/music render demo/late.json demo/late
-scripts/music deliver delivery/compare demo/cut demo/late
+scripts/music render study/late.json study/late
+scripts/music deliver delivery/study study/cut study/late
 ```
 
-Check `demo/late/cues.csv`. The cues should read **0, 10, 17.5, 25**. The take still ends at 30. Drop the two WAVs on separate tracks at the same start frame and solo each in turn. Judge the corner and the reveal with the camera sound in place.
+Check `study/late/cues.csv`. The cues should read **0, 10, 17.5, 25**. The take still ends at 30. Drop the two WAVs on separate tracks at the same start frame and solo each in turn. Judge the corner and the reveal with the camera sound in place.
 
 ## Rescue a song from two takes
 

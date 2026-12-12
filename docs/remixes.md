@@ -8,7 +8,7 @@ The first brief was simple. A two-minute track had the right vocal, the right br
 | [Extended mix](../examples/system/extended.json) | 3:40.96 | −16 LUFS | −2.9 dBTP |
 | [Club mix](../examples/system/club.json) | 5:28.37 | −16 LUFS | −2.8 dBTP |
 
-The recipes contain the actual edits. The recording, lyrics and extracted stems stay with the artist. To hear an example using only files supplied by this project, try [The last hairpin](../README.md#try-it-locally).
+The recipes contain the actual edits. The recording, lyrics and extracted stems stay with the artist. For a different edit with both sources included, try [The last hairpin](../README.md#try-it-locally).
 
 ## First, find the pulse
 

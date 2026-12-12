@@ -16,7 +16,7 @@ Use the launcher at `scripts/music` relative to this skill. Keep project files b
 
 ## Arrange and verify
 
-- Read [the recipe reference](references/recipe.md) for precise units. Copy an arrangement into a new revision. For a working example see [the 30-second ride](examples/ridge.json). The [extended](examples/system/extended.json) and [club](examples/system/club.json) examples show stem layering and timed vocal repeats.
+- Read [the recipe reference](references/recipe.md) for precise units. Copy an arrangement into a new revision. For an editable piano cue, see [the 30-second ride](examples/piano/edit.json) and its [late reveal](examples/piano/late.json). Use [the ACE walkthrough](docs/piano.md) when working from generated takes. The bundled audio is sufficient to render both edits offline. The [extended](examples/system/extended.json) and [club](examples/system/club.json) examples show stem layering and timed vocal repeats.
 - Render with `scripts/music render PROJECT/edit.json PROJECT/builds/v1`. Use a fresh output name. For a frame cue, divide the elapsed frame count by the actual frame rate. Set `target_seconds` and check individual marker positions in `cues.csv`.
 - Inspect `report.json` for duration, loudness, true peak and `join_alerts`. A flagged onset deserves an audition. An empty list cannot establish musical continuity. Check for clipped words, ambience tails, drum flams and phase when playback is available. Say which checks you performed.
 - Give the listener paths to the WAV and MP3, the timings of the key decisions and any compromises. Keep the recipe and cue sheet with the project. Use `scripts/music deliver DEST BUILD [BUILD ...]` to make a local listening folder when requested. Publishing music requires separate authorization.

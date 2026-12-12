@@ -1,31 +1,32 @@
 # Music Edit
 
-**Keep the piano from take one. Borrow the drums from take two. Hit the mountain reveal at exactly 15 seconds.**
+**The road opens up at 15 seconds. The piano needs to open up with it.**
 
 Music Edit is a local audio editor you can direct in plain English through Codex or OpenClaw, or run yourself from a terminal. The agent turns your brief into an editable JSON recipe. Python and FFmpeg render the mix. You get a WAV for the timeline, an MP3 for the ride home and a cue sheet for the next cut.
 
-[**Listen to the 30-second demo**](https://raw.githubusercontent.com/LeoStehlik/music-edit/main/docs/the-last-hairpin.mp3) · [See the recipe](examples/ridge.json) · [Try it locally](#try-it-locally) · [Explore two full remixes](docs/remixes.md)
+[**Listen to The Last Hairpin**](https://raw.githubusercontent.com/LeoStehlik/music-edit/main/docs/the-last-hairpin.mp3) · [**Hear the late reveal**](https://raw.githubusercontent.com/LeoStehlik/music-edit/main/docs/the-last-hairpin-late.mp3) · [How we made it](docs/piano.md) · [Try it locally](#try-it-locally)
 
-![Waveform for The last hairpin. Keys at zero seconds, filtered rhythm at ten, both takes at fifteen and the last chord at twenty-five.](docs/timeline.svg)
+![Two 30-second piano waveforms. The high phrase starts at 15 seconds or 17.5 seconds and both edits resolve at 25 seconds.](docs/timeline.svg)
 
-## The shot that started it
+## A soundtrack for one mountain pass
 
 You spend the day riding a mountain pass. In the edit, the best shot is the one where the road suddenly opens and you can see the whole valley. The music gets there six seconds too early.
 
-You have two takes. One has a gorgeous opening and a chorus you never want to hear again. The other has exactly the right pulse for the climb. Here's a brief you can give an agent with the skill installed.
+Here’s the brief for the two cuts above.
 
-> Use $music-edit to score this 30-second ride. Start with the keys from take A. Bring the rhythm from B in as I tip into the hairpin at 10 seconds. Hold the full arrangement back until the valley appears at 15. Drop the beat when I kill the engine at 25. Leave the last chord room to decay. Keep both takes intact and give me a WAV, a listening copy and the cue times.
+> Use $music-edit to score this 30-second ride. Keep the quiet opening from Still. As I round the hairpin, bring in the high piano phrase from Glass exactly when the valley appears. Return to Still for the last chord at 25 seconds. Give me a second cut where the camera holds the bend for an extra 2.5 seconds. Same ending, same length.
 
-The [demo](scripts/demo.py) synthesizes two short takes just for this example. At 96 BPM, four beats make a 2.5-second bar. The editor has twelve bars to tell the story.
+We wrote [one piano theme](examples/piano/still.abc) and used **ACE Music V1 Flash** to make four performances. One had the right hesitation in the opening. Another had the lift we wanted at the ridge. We spliced them together, then moved the reveal by one bar without regenerating either take.
 
-| Picture | Time | Musical decision |
-|---|---:|---|
-| Ignition | 0–10 s | Four bars of keys establish the theme. |
-| Last hairpin | 10–15 s | Two bars of rhythm. The filters open as the bike turns. |
-| Ridge reveal | 15–25 s | The keys return over the matching four bars of bass and drums. |
-| Engine off | 25–30 s | The beat drops out. One last chord rings into the cut. |
+| Picture | First cut | Late reveal | What changes |
+|---|---:|---:|---|
+| First light | 0 s | 0 s | Same opening phrase |
+| Last hairpin | 10 s | 10 s | Hold the tension for an extra bar in the second cut |
+| Ridge reveal | **15 s** | **17.5 s** | The same high phrase arrives later |
+| Descent | 22.4 s | 22.4 s | Rejoin the same passage |
+| Engine off | 25 s | 25 s | Let the last chord decay to 30 seconds |
 
-Then the picture changes. The director wants the reveal at **17.5 seconds**. Keep the shot of the corner for one more bar, take a bar out of the full arrangement and leave the ending alone. [Hear the later reveal](https://raw.githubusercontent.com/LeoStehlik/music-edit/main/docs/the-last-hairpin-late.mp3) or [make that revision yourself](docs/workflow.md#move-the-reveal) and compare the two mixes. The first cut is still there.
+[See the complete ACE-to-edit workflow](docs/piano.md), including the score, prompts, seeds, prepared audio and two editable recipes. The audio ships with the demo, so you can rebuild both versions offline.
 
 ## Try it locally
 
@@ -41,7 +42,9 @@ scripts/music selftest
 scripts/music demo demo
 ```
 
-Open `demo/cut/cut.mp3`. For a video editor such as DaVinci Resolve, import `demo/cut/cut.wav` and line up its start with the first frame of the sequence. Check the first kick against the hairpin. Then listen again with the engine audio turned up.
+Compare `demo/cut/cut.mp3` and `demo/late/late.mp3` from 12 seconds in. For a video editor such as DaVinci Resolve, place both WAVs at the same start frame and solo each in turn. Listen again with the engine audio turned up.
+
+For the original exercise with synthesized keys, drums and a bass line, try [the timing study](docs/workflow.md#move-the-reveal).
 
 ## Put it to work
 
@@ -72,7 +75,7 @@ Give the agent access to the project folder and start a fresh session. The launc
 ### Work without an agent
 
 ```bash
-scripts/music analyze demo/ride.wav --bars
+scripts/music analyze demo/still.flac --bpm 96 --bars
 scripts/music render demo/edit.json demo/second-cut
 scripts/music inspect demo/second-cut/second-cut.mp3
 scripts/music deliver delivery demo/second-cut
