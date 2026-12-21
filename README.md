@@ -2,7 +2,7 @@
 
 **The road opens up at 15 seconds. The piano needs to open up with it.**
 
-Music Edit is a local audio editor you can direct in plain English through Codex or OpenClaw, or run yourself from a terminal. The agent turns your brief into an editable JSON recipe. Python and FFmpeg render the mix. You get a WAV for the timeline, an MP3 for the ride home and a cue sheet for the next cut.
+Music Edit is a local audio editor, synthesiser and sequencer you can direct in plain English through Codex or OpenClaw, or run yourself from a terminal. The agent turns your brief into an editable JSON recipe. Python and FFmpeg render the mix. You get a WAV for the timeline, an MP3 for the ride home and a cue sheet for the next cut.
 
 [**Listen to The Last Hairpin**](https://raw.githubusercontent.com/LeoStehlik/music-edit/main/docs/the-last-hairpin.mp3) · [**Hear the late reveal**](https://raw.githubusercontent.com/LeoStehlik/music-edit/main/docs/the-last-hairpin-late.mp3) · [How we made it](docs/piano.md) · [Try it locally](#try-it-locally)
 
@@ -45,6 +45,26 @@ scripts/music demo demo
 Compare `demo/cut/cut.mp3` and `demo/late/late.mp3` from 12 seconds in. For a video editor such as DaVinci Resolve, place both WAVs at the same start frame and solo each in turn. Listen again with the engine audio turned up.
 
 For the original exercise with synthesized keys, drums and a bass line, try [the timing study](docs/workflow.md#move-the-reveal).
+
+## Start with a blank timeline
+
+For an engineering animation we wanted the sound of seventeen requests arriving, one by one. We wrote a drum and bass score and sent seventeen pitched ticks across the stereo field in time with the chart. The stopwatch in the middle takes 2.275 seconds to complete its sweep. The bell lands on sample 469,200.
+
+You can make that same score on a laptop. All thirteen instruments run locally on CPU. For a different use of the same tools, listen to what happens when the synthesiser joins the pianist on the mountain pass.
+
+```bash
+scripts/music synth orbital builds/orbital
+scripts/music synth ident builds/ident
+scripts/music synth blue-hour builds/blue-hour
+```
+
+| Score | Duration | A change to try |
+|---|---:|---|
+| [Orbital Return](examples/synth/orbital.json) | 24 s | Mute the chart ticks while keeping the hook, bass and drums. |
+| [Signal Check](examples/synth/ident.json) | 8 s | Move the logo hit half a second later. |
+| [The Last Hairpin, Blue Hour](examples/synth/blue-hour.json) | 30 s | Drop the beat at the crest and leave just the piano and a held chord. |
+
+Each build saves its score in `recipe.json`. Edit a copy and run `scripts/music render` into another directory. [Write a new motif, time it to a frame or layer it under a recording](references/synth.md).
 
 ## Put it to work
 
@@ -89,4 +109,4 @@ Beat detection can pick half-time. A clean waveform can still hide a cut syllabl
 
 [Recipe reference](references/recipe.md) · [Skill instructions](SKILL.md) · [Automated checks](.github/workflows/audio.yml) · [MIT licence](LICENSE)
 
-Built by **Leo Stehlik · Skeptikal Techie** for the moments when the right music is already somewhere in your takes.
+Built by **Leo Stehlik · Skeptikal Techie** for original scores, remixes and music cut to picture.

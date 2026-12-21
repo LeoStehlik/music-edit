@@ -1,13 +1,19 @@
 ---
 name: music-edit
-description: Edit existing recordings into a soundtrack, remix or shorter cut. Use for beat-aligned cuts, loops, stem separation, combining takes, tempo and pitch changes, and matching music to video cues. Handles local WAV and MP3 through an editable JSON arrangement.
+description: Compose original electronic scores, loops, jingles and frame-timed cues, or edit and remix recordings. Use the local synthesiser and sequencer alongside WAV, MP3 and FLAC takes for beat-aligned cuts, pitch or tempo changes, stem separation and scoring to picture.
 ---
 
 # Music Edit
 
-Use the launcher at `scripts/music` relative to this skill. Keep project files beside the source recordings or in a dedicated project directory. Keep source audio intact. This tool arranges existing music. It has no song-generation or video editor connection.
+Use the launcher at `scripts/music` relative to this skill. Keep project files beside the source recordings or in a dedicated project directory. Keep source audio intact. The synthesiser runs on CPU. It can supply a whole instrumental or play alongside recordings. Picture cues use elapsed frames or seconds.
 
-## Map the brief to the music
+## Compose or add a part
+
+- For an original instrumental, use [the score reference](references/synth.md). Set the duration, tempo, motif and picture cues in JSON. Program the notes and percussion directly. Use a fixed seed for revisions. No model or source recording is needed.
+- Start from `scripts/music synth orbital PROJECT/loop` for the 24-second Glimmer score, `scripts/music synth ident PROJECT/logo` for an eight-second sting or `scripts/music synth blue-hour PROJECT/ride` for synths under two recorded piano takes. Pick a fresh folder. These examples are starting points for edits.
+- Revise a copy of the saved `recipe.json` beside it. Use `scripts/music render` for the next mix. A project-level `layers` array carries a part across several edits. `synth-cues.csv` gives trigger times relative to each synth source. Check offsets, crossfades and final frame positions separately.
+
+## Work with recorded takes
 
 1. Identify the source takes, what must survive the edit, and exact picture cues or target duration. Prefer a lossless source. For dialogue, mark where the music should recede. For a club mix, agree on the beat count of the intro and outro.
 2. Run `scripts/music doctor` on a new setup. Run `scripts/music analyze FILE --bars` and `scripts/music inspect FILE` for each take. Treat tempo, phase and changes as clues. Verify the first downbeat, the last downbeat and the phrase around each transition. Check half and double time. A change of kick pattern can sound like a tempo change.
